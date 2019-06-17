@@ -3,8 +3,6 @@ ATEsystem.PIRIS-driver is part of software support for P-IRIS Controller product
 EN: https://www.atesystem.cz/en/product/p-iris-controller-control-unit-for-lenses-with-stepper-motor  
 CZ: https://www.atesystem.cz/produkt/p-iris-controller-ridici-jednotka-k-objektivum-s-krokovymi-motorky 
 
-![image](PIRIS.png)
-
 The driver is written in C++ 17 and is distributed in the form of source code under MIT licence. The software requires following dependencies: 
 ```
 Pylon 5.0.12
@@ -102,8 +100,6 @@ static int16_t ScanSerial(std::vector<serial::PortInfo>& devices, bool verbose);
 ```
 **Note:** With any firmware prior to **1.5.2** (included) it was impossible to continually read state of the unit during any action (a command was sent, action was performed and upon its completion a reply message was returned *OK<CR><LF>*). It was therefore not known how long it would take to complete the action. This behaviour is corrected since the release of the next firmware version **1.7.2**. A command is sent, a reply is sent immediately, and the required action starts. When the action being performed, it is advisable to cyclically query the status (GS) and check *motors_busy* state, which is True when an action is performed, False otherwise.
 ### Class Diagram
-
-![image](ClassDiagram.png)
 
 ### Examples
 *Shared* folder includes source code of functional examples named example, which demonstrate all the features of the driver for both the UART/Ethernet and RS232 unit. Bin folder includes corresponding executable files separately for Linux OS (x86, x64, ARM, ARM64) and Windows OS (x86, x64). When using Windows, it is necessary to have the VC++ Redistributable 2013 and 2017 packages installed (from install folder). In case the target machine does not have Pylon 5 runtime installed, it is necessary to install it. Either official installers files from www.baslerweb.com or attached dynamic libraries (separate version depending on OS version and CPU architecture) can be used. When using Windows, dynamic libraries are automatically preferred (attached in the same directory). 
